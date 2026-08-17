@@ -1,2 +1,251 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的个人主页 | 科研与自然</title>
+    <!-- 引入免费字体和图标库 -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        /* ====== 基础设置 ====== */
+        :root {
+            --primary-color: #2c3e50; /* 主色调：深蓝灰（学术感） */
+            --accent-color: #27ae60;  /* 点缀色：绿色（自然观鸟感） */
+            --bg-color: #f8f9fa;
+            --text-color: #333;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Noto Sans SC', sans-serif; line-height: 1.6; color: var(--text-color); background: var(--bg-color); }
+        h1, h2, h3 { color: var(--primary-color); }
+        a { text-decoration: none; color: var(--accent-color); }
+        .container { width: 85%; max-width: 1100px; margin: 0 auto; padding: 60px 0; }
+        
+        /* ====== 导航栏 ====== */
+        nav { background: white; padding: 15px 0; position: fixed; width: 100%; top: 0; box-shadow: 0 2px 10px rgba(0,0,0,0.1); z-index: 1000; }
+        .nav-container { display: flex; justify-content: space-between; align-items: center; width: 85%; max-width: 1100px; margin: 0 auto; }
+        .logo { font-size: 1.5rem; font-weight: bold; color: var(--primary-color); }
+        .nav-links a { margin-left: 20px; color: var(--text-color); font-weight: 500; transition: 0.3s; }
+        .nav-links a:hover { color: var(--accent-color); }
 
-<p>大家好</p>
+        /* ====== 首页介绍区 ====== */
+        #home { height: 100vh; display: flex; align-items: center; background: linear-gradient(rgba(44,62,80,0.8), rgba(44,62,80,0.8)), url('https://images.unsplash.com/photo-1552728089-571ebd6a45ad?ixlib=rb-1.2.1&auto=format&fit=crop&w=1920&q=80') center/cover; color: white; text-align: center; }
+        #home h1 { color: white; font-size: 3rem; margin-bottom: 20px; }
+        #home p { font-size: 1.2rem; max-width: 600px; margin: 0 auto 30px; }
+        .btn { padding: 10px 25px; background: var(--accent-color); color: white; border-radius: 25px; font-weight: bold; transition: 0.3s; }
+        .btn:hover { background: #219653; }
+
+        /* ====== 通用标题 ====== */
+        .section-title { text-align: center; font-size: 2rem; margin-bottom: 40px; position: relative; }
+        .section-title::after { content: ''; display: block; width: 60px; height: 3px; background: var(--accent-color); margin: 10px auto 0; }
+
+        /* ====== 观鸟图鉴 (相册网格) ====== */
+        .filter-btns { text-align: center; margin-bottom: 30px; }
+        .filter-btn { padding: 8px 15px; margin: 0 5px; border: none; background: white; border-radius: 20px; cursor: pointer; border: 1px solid #ddd; transition: 0.3s; }
+        .filter-btn.active, .filter-btn:hover { background: var(--accent-color); color: white; border-color: var(--accent-color); }
+        
+        .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px; }
+        .bird-card { background: white; border-radius: 10px; overflow: hidden; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+        .bird-card img { width: 100%; height: 200px; object-fit: cover; transition: transform 0.3s; }
+        .bird-card:hover img { transform: scale(1.05); }
+        .bird-info { padding: 15px; }
+        .bird-info h3 { margin-bottom: 5px; font-size: 1.2rem; }
+        .bird-info p { font-size: 0.9rem; color: #666; }
+
+        /* ====== 科研与学习 (卡片布局) ====== */
+        .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .card { background: white; padding: 25px; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); border-top: 4px solid var(--primary-color); }
+        .card h3 { margin-bottom: 15px; }
+        .card ul { margin-left: 20px; margin-top: 10px; color: #555; }
+        .tag { display: inline-block; padding: 3px 10px; background: #e9ecef; border-radius: 15px; font-size: 0.8rem; margin: 5px 5px 0 0; }
+
+        /* ====== 关于我 ====== */
+        .about-content { display: flex; gap: 40px; align-items: center; }
+        .about-text { flex: 2; }
+        .about-image { flex: 1; text-align: center; }
+        .about-image img { width: 200px; height: 200px; border-radius: 50%; object-fit: cover; border: 5px solid white; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        .social-links { margin-top: 20px; }
+        .social-links a { font-size: 1.5rem; margin-right: 15px; color: var(--primary-color); }
+
+        /* ====== 页脚 ====== */
+        footer { background: var(--primary-color); color: white; text-align: center; padding: 20px 0; margin-top: 40px; }
+
+        /* 移动端适配 */
+        @media (max-width: 768px) {
+            .nav-links { display: none; /* 移动端简单处理：隐藏导航文字 */ }
+            .about-content { flex-direction: column-reverse; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 导航栏 -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">我的主页</div>
+            <div class="nav-links">
+                <a href="#home">首页</a>
+                <a href="#birding">观鸟图鉴</a>
+                <a href="#research">学术科研</a>
+                <a href="#learning">学习笔记</a>
+                <a href="#about">关于我</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 首页区 -->
+    <header id="home">
+        <div class="container">
+            <h1>你好，我是 [你的名字]</h1>
+            <p>科研工作者 / 终身学习者 / 观鸟爱好者</p>
+            <p>探索自然之美，追求科学真理。</p>
+            <a href="#about" class="btn">了解更多</a>
+        </div>
+    </header>
+
+    <!-- 观鸟图鉴区 -->
+    <section id="birding" class="container">
+        <h2 class="section-title">观鸟与摄影</h2>
+        
+        <!-- 分类按钮 -->
+        <div class="filter-btns">
+            <button class="filter-btn active" onclick="filterBirds('all')">全部</button>
+            <button class="filter-btn" onclick="filterBirds('passeriformes')">雀形目</button>
+            <button class="filter-btn" onclick="filterBirds('waterfowl')">水鸟</button>
+            <button class="filter-btn" onclick="filterBirds('raptor')">猛禽</button>
+        </div>
+
+        <!-- 照片网格 -->
+        <div class="gallery">
+            <!-- 照片 1 -->
+            <div class="bird-card" data-category="passeriformes">
+                <!-- 请替换下面的 src 为你自己的图片路径 -->
+                <img src="https://images.unsplash.com/photo-1555169062-013468b47731?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="红嘴蓝鹊">
+                <div class="bird-info">
+                    <h3>红嘴蓝鹊</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> 拍摄地：北京</p>
+                    <p><i class="fas fa-tag"></i> 鸦科 蓝鹊属</p>
+                </div>
+            </div>
+            <!-- 照片 2 -->
+            <div class="bird-card" data-category="waterfowl">
+                <img src="https://images.unsplash.com/photo-1601004838665-27f12e8b2bd4?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="绿头鸭">
+                <div class="bird-info">
+                    <h3>绿头鸭</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> 拍摄地：杭州</p>
+                    <p><i class="fas fa-tag"></i> 鸭科 鸭属</p>
+                </div>
+            </div>
+            <!-- 可以继续复制上述 .bird-card 代码块添加更多照片 -->
+        </div>
+    </section>
+
+    <!-- 学术科研区 -->
+    <section id="research" style="background: white;">
+        <div class="container">
+            <h2 class="section-title">学术与科研</h2>
+            <div class="card-grid">
+                <div class="card">
+                    <h3><i class="fas fa-flask"></i> 研究方向</h3>
+                    <p>主要从事 [你的研究领域，例如：生态学 / 计算机视觉 / 材料科学] 的研究。</p>
+                    <br>
+                    <strong>目前项目：</strong>
+                    <ul>
+                        <li>基于 XXX 技术的 YYY 研究</li>
+                        <li>关于 XXX 的数据分析与建模</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3><i class="fas fa-book"></i> 发表论文 & 成果</h3>
+                    <ul>
+                        <li><strong>[你的姓], [你的名].</strong> (2024). 论文题目 A. <em>期刊名称</em>. <a href="#">[PDF]</a></li>
+                        <li><strong>[你的姓], [你的名].</strong> (2023). 论文题目 B. <em>会议名称</em>.</li>
+                    </ul>
+                    <br>
+                    <strong>掌握技能：</strong><br>
+                    <span class="tag">Python</span>
+                    <span class="tag">R语言</span>
+                    <span class="tag">数据分析</span>
+                    <span class="tag">LaTeX</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 学习笔记区 -->
+    <section id="learning" class="container">
+        <h2 class="section-title">学习与思考</h2>
+        <div class="card-grid">
+            <div class="card" style="border-top-color: var(--accent-color);">
+                <h3>近期学习笔记</h3>
+                <p>记录平时的技术积累和文献阅读笔记。</p>
+                <ul>
+                    <li><a href="#">如何使用 Python 处理地理空间数据？</a></li>
+                    <li><a href="#">《某某书籍》读书笔记汇总</a></li>
+                    <li><a href="#">新工具 ChatGPT 在科研中的提效应用</a></li>
+                </ul>
+            </div>
+            <div class="card" style="border-top-color: var(--accent-color);">
+                <h3>生活随笔</h3>
+                <p>关于生活、观鸟旅行和个人感悟。</p>
+                <ul>
+                    <li><a href="#">2024 云南观鸟之旅记录</a></li>
+                    <li><a href="#">从科研中学会的“延迟满足”</a></li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- 关于我 -->
+    <section id="about" style="background: white;">
+        <div class="container">
+            <h2 class="section-title">关于我</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>你好，我是 [你的名字]</h3>
+                    <p>目前就读/就职于 <strong>[你的学校/机构名称]</strong>。</p>
+                    <p>在科研之外，我是一个狂热的自然爱好者。每到周末，我喜欢带着望远镜和相机去野外寻找飞羽精灵的踪迹。我相信，观察自然能赋予我们在枯燥数据中坚持下去的力量。</p>
+                    <br>
+                    <p>如果你对我的研究或观鸟记录感兴趣，欢迎与我联系交流！</p>
+                    
+                    <div class="social-links">
+                        <a href="mailto:your_email@example.com" title="Email"><i class="fas fa-envelope"></i></a>
+                        <a href="https://github.com/你的名字" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
+                        <!-- 如果有其他社交账号，可以参考上面的格式添加 -->
+                    </div>
+                </div>
+                <div class="about-image">
+                    <!-- 替换为你自己的头像图片 -->
+                    <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="我的头像">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer>
+        <p>&copy; 2024 [你的名字]. All rights reserved. 探索永无止境。</p>
+    </footer>
+
+    <!-- JavaScript：实现观鸟照片的分类过滤功能 -->
+    <script>
+        function filterBirds(category) {
+            // 切换按钮的 active 状态
+            const buttons = document.querySelectorAll('.filter-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            // 过滤图片
+            const cards = document.querySelectorAll('.bird-card');
+            cards.forEach(card => {
+                if (category === 'all' || card.getAttribute('data-category') === category) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+    </script>
+</body>
+</html>
